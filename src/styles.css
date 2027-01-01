@@ -87,9 +87,11 @@ p { text-wrap: pretty; max-width: 62ch; }
   position: relative; background: var(--ink); color: var(--paper); padding: 40px var(--gutter) 28px;
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 48px; font-size: 15px;
 }
-.site-foot p { display: flex; flex-wrap: wrap; gap: 4px 24px; max-width: none; }
+.site-foot p { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; max-width: none; }
 .site-foot a { padding-block: 6px; }
-.site-foot span { padding-block: 6px; }
+.site-foot span:not(.built) { padding-block: 6px; }
+.built, .built a { display: inline-flex; align-items: center; gap: 7px; }
+.built svg { height: 18px; width: auto; fill: currentColor; }
 .site-foot :focus-visible { outline-color: var(--paper); }
 
 /* Ruled boxes */
