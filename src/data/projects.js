@@ -6,11 +6,13 @@ import ctpatOffline from '../assets/projects/ctpat-offline.webp'
 import ctpatSaved from '../assets/projects/ctpat-saved.webp'
 import ctpatSent from '../assets/projects/ctpat-sent.webp'
 import ctpatVideo from '../assets/projects/ctpat-offline.mp4'
+import enciklopedijaHome from '../assets/projects/enciklopedija-home.webp'
 import enciklopedijaPerson from '../assets/projects/enciklopedija-person.webp'
 import groupsplitAdd from '../assets/projects/groupsplit-add.webp'
 import groupsplitBalances from '../assets/projects/groupsplit-balances.webp'
 import groupsplitSettle from '../assets/projects/groupsplit-settle.webp'
 import istanbulHome from '../assets/projects/istanbul-home.webp'
+import istanbulShelves from '../assets/projects/istanbul-shelves.webp'
 
 const github = (repo) => `https://github.com/huzeir2k/${repo}`
 
@@ -104,23 +106,29 @@ export const projects = [
     stack: ['Vue', 'Express', 'PostgreSQL', 'Docker'],
     source: github('kurpejovica-enciklopedija'),
     images: [
-      { src: enciklopedijaPerson, width: 1280, height: 640, alt: 'A person’s page with biography, contents list and relatives, filled with invented sample data' },
+      { src: enciklopedijaPerson, width: 1280, height: 800, alt: 'A person’s page with biography, contents list and relatives, filled with invented sample data' },
     ],
     caption: 'Shown with invented people. The real one is private.',
+    attachment: { src: enciklopedijaHome, width: 1280, height: 429, alt: 'The wiki’s main page with a featured person and recent changes, filled with invented sample data' },
   },
   {
     id: 'istanbul',
     name: 'Istanbul Gourmet Market',
-    line: 'The website of a Turkish specialty food store.',
+    line: 'The website of a Turkish and Balkan grocery in Windsor, in four languages.',
     kinds: ['Web'],
-    purpose: 'Presents the store and its products, both imported from Turkey and sourced locally.',
+    purpose: 'Shows what the store carries, tells its story, and gets people there or on the phone.',
     part: 'Sole developer. I built the storefront pages and the Laravel backend.',
-    notes: ['Vue components handle the shop, product and contact pages on a Laravel backend.'],
-    stack: ['Laravel', 'PHP', 'Vue'],
+    notes: [
+      'The shelves and their departments come from the store’s own product API.',
+      'Every page reads in English, French, Turkish or Bosnian.',
+      'The bazaar arch moves with GSAP, and holds still for visitors who prefer less motion.',
+    ],
+    stack: ['Laravel', 'PHP', 'Vue', 'GSAP'],
     source: github('istanbul-gourmet-website'),
     images: [
-      { src: istanbulHome, width: 1280, height: 640, alt: 'Istanbul Gourmet Market home page' },
+      { src: istanbulHome, width: 1280, height: 800, alt: 'Istanbul Gourmet Market home page, with a patterned bazaar arch looking out on the Bosphorus' },
     ],
+    attachment: { src: istanbulShelves, width: 1280, height: 505, alt: 'The shelves page, with each product drawn inside a coloured arch and buttons for each department' },
   },
   {
     id: 'pricematch',
