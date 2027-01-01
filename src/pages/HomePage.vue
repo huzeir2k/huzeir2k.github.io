@@ -11,7 +11,7 @@
       </div>
       <div class="field mark"><DieCut /></div>
       <div class="field">
-        <span class="label">Occupation</span>
+        <span class="label">Trade</span>
         <p class="fill small">Mobile developer</p>
       </div>
       <div class="field">
@@ -67,7 +67,7 @@
     <section class="form two">
       <div class="field">
         <h2 class="label">Current position</h2>
-        <p class="fill small">Board member for marketing and technology, Bosnian American Professionals Association</p>
+        <p class="fill small">Machine operator, NEXE Innovations</p>
       </div>
       <div class="field">
         <h2 class="label">Reply to</h2>

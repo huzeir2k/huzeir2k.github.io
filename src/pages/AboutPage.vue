@@ -18,7 +18,7 @@
         <ol>
           <li><strong>October 2021</strong><span>Member of the Month, Enactus St. Clair</span></li>
           <li><strong>June 2024</strong><span>Advanced Diploma in Mobile Applications Development, St. Clair College</span></li>
-          <li><strong>Now</strong><span>Board member for marketing and technology, Bosnian American Professionals Association</span></li>
+          <li><strong>Now</strong><span>Machine operator, NEXE Innovations</span></li>
         </ol>
       </div>
       <figure class="field">
