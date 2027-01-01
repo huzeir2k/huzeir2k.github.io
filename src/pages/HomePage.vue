@@ -9,6 +9,7 @@
         <span class="label">What I build</span>
         <p class="fill">Mobile apps for real businesses that keep working when the connection doesn’t.</p>
       </div>
+      <div class="field mark"><DieCut /></div>
       <div class="field">
         <span class="label">Occupation</span>
         <p class="fill small">Mobile developer</p>
@@ -25,7 +26,7 @@
         <router-link to="/projects" class="button">See the projects</router-link>
         <router-link to="/contact" class="button plain">Get in touch</router-link>
       </div>
-      <p class="stamp received" aria-hidden="true">Received<small>{{ today }}</small></p>
+      <p class="stamp received" aria-hidden="true"><HkMark /><span>Received<small>{{ today }}</small></span></p>
     </section>
 
     <section class="feature">
@@ -79,6 +80,8 @@
 <script setup>
 import { ref } from 'vue'
 import CheckBox from '../components/CheckBox.vue'
+import DieCut from '../components/DieCut.vue'
+import HkMark from '../components/HkMark.vue'
 import InkSignature from '../components/InkSignature.vue'
 import OutboxDemo from '../components/OutboxDemo.vue'
 import { byId, projects } from '../data/projects'

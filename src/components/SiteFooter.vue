@@ -1,5 +1,6 @@
 <template>
   <footer class="site-foot">
+    <i class="microprint" aria-hidden="true"></i>
     <p class="copies">
       <router-link v-for="page in pages" :key="page.name" :to="page.path">{{ page.copy }} copy: {{ page.label }}</router-link>
     </p>

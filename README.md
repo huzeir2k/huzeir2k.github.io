@@ -19,6 +19,7 @@ npm run dev
 | --- | --- |
 | Projects, screenshots, skills checklist | `src/data/projects.js` |
 | Page names, titles and descriptions | `src/data/pages.js` |
+| The HK logo, as vector points | `src/data/logo.js` |
 | The drawn signature | `src/data/signature.js` |
 | Paper and ink colours | top of `src/styles.css` |
 | Animations shared by all pages | `src/motion.js` |

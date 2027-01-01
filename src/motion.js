@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
 import { SplitText } from 'gsap/SplitText'
+import { logoHeart, logoPoints } from './data/logo'
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, SplitText)
 
@@ -63,8 +64,36 @@ export function prepareLeave(el) {
   el.scrollTop = scroll
 }
 
+// Set by the header logo: the next page change goes through the logo instead of tearing.
+let through = false
+export function goThroughLogo() {
+  through = true
+}
+
+// Punches the logo out of the sheet, then grows the hole until the sheet is gone.
+function punch(el, done) {
+  const { width, height } = el.getBoundingClientRect()
+  const cut = { size: 0 }
+  const draw = () => {
+    const hole = logoPoints
+      .map(([x, y]) => `${(width / 2 + (x - logoHeart[0]) * cut.size).toFixed(1)} ${(height / 2 + (y - logoHeart[1]) * cut.size).toFixed(1)}`)
+      .join('L')
+    el.style.clipPath = `path(evenodd, "M0 0H${width}V${height}H0ZM${hole}Z")`
+  }
+  const shown = Math.min(0.8, (width * 0.7) / 592)
+  // The solid area around the heart is about 50 units deep on every side.
+  const gone = Math.hypot(width, height) / 2 / 50
+  gsap
+    .timeline({ onUpdate: draw, onComplete: done })
+    .to(cut, { size: shown, duration: 0.3, ease: 'back.out(1.7)' })
+    .to(cut, { size: gone, duration: 0.55, ease: 'power3.in' }, '+=0.12')
+}
+
 export function leave(el, done) {
+  const viaLogo = through
+  through = false
   if (calm()) return done()
+  if (viaLogo) return punch(el, done)
   gsap.to(el, {
     yPercent: -108,
     rotation: -4,
