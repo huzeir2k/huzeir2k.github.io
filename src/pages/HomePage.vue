@@ -7,12 +7,13 @@
       </div>
       <div class="field statement">
         <span class="label">What I build</span>
-        <p class="fill">Mobile apps for real businesses that keep working when the connection doesn’t.</p>
+        <p class="fill">React Native apps for real businesses that keep working when the connection doesn’t.</p>
       </div>
       <div class="field mark"><DieCut /></div>
       <div class="field">
-        <span class="label">Trade</span>
-        <p class="fill small">Mobile developer</p>
+        <span class="label">Work wanted</span>
+        <p class="fill small">React Native mobile developer</p>
+        <p class="paper-link"><a :href="resume" target="_blank" rel="noopener">Résumé (PDF)</a></p>
       </div>
       <div class="field">
         <span class="label">Location</span>
@@ -36,7 +37,7 @@
         <p>Try the part that matters. Submit this form with no signal, then bring the signal back.</p>
       </header>
       <OutboxDemo />
-      <p class="after"><router-link to="/projects#ctpat">Read the full record</router-link></p>
+      <p class="after"><router-link to="/projects#ctpat">Watch the real app do it, and read the full record</router-link></p>
     </section>
 
     <section class="feature phones">
@@ -85,6 +86,7 @@ import HkMark from '../components/HkMark.vue'
 import InkSignature from '../components/InkSignature.vue'
 import OutboxDemo from '../components/OutboxDemo.vue'
 import { byId, projects } from '../data/projects'
+import { resume } from '../data/pages'
 import { SplitText, gsap, stamp, tickOnScroll, useMotion } from '../motion'
 
 const root = ref(null)

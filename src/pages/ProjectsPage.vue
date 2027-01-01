@@ -27,12 +27,18 @@
           <p class="lead">{{ p.line }}</p>
         </header>
         <div v-if="p.images.length" class="pictures">
+          <video v-if="p.video" v-bind="media(p.video)" controls muted playsinline preload="none" />
           <img v-for="img in p.images" :key="img.src" v-bind="img" loading="lazy" />
+          <p v-if="p.caption">{{ p.caption }}</p>
         </div>
         <dl>
           <div>
             <dt>Purpose</dt>
             <dd>{{ p.purpose }}</dd>
+          </div>
+          <div>
+            <dt>My part</dt>
+            <dd>{{ p.part }}</dd>
           </div>
           <div>
             <dt>How it works</dt>
@@ -47,9 +53,15 @@
             <dd>{{ p.stack.join(', ') }}</dd>
           </div>
         </dl>
-        <a class="button plain" :href="p.source" target="_blank" rel="noopener noreferrer">
-          Source on GitHub<span class="sr"> for {{ p.name }}, opens in a new tab</span>
-        </a>
+        <img v-if="p.attachment" class="attachment" v-bind="p.attachment" loading="lazy" />
+        <div class="actions">
+          <a v-if="p.demo" class="button" :href="base + p.demo" target="_blank" rel="noopener">
+            Try the app<span class="sr">, {{ p.name }}, opens in a new tab</span>
+          </a>
+          <a class="button plain" :href="p.source" target="_blank" rel="noopener noreferrer">
+            Source on GitHub<span class="sr"> for {{ p.name }}, opens in a new tab</span>
+          </a>
+        </div>
       </article>
     </div>
     <p class="sr" aria-live="polite">{{ count(shown) }} projects shown</p>
@@ -68,6 +80,8 @@ gsap.registerPlugin(Flip)
 const root = ref(null)
 const shown = ref('All')
 
+const base = import.meta.env.BASE_URL
+const media = ({ label, ...video }) => ({ ...video, 'aria-label': label })
 const matches = (p, kind) => kind === 'All' || p.kinds.includes(kind)
 const count = (kind) => projects.filter((p) => matches(p, kind)).length
 

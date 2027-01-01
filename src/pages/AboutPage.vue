@@ -3,9 +3,9 @@
     <section class="form about">
       <div class="field story">
         <h1>About</h1>
-        <p class="lead">I’m Huzeir, pronounced <em>who’s-ear</em>. I’m a mobile developer in Windsor, Ontario.</p>
+        <p class="lead">I’m Huzeir, pronounced <em>who’s-ear</em>. I’m a React Native developer in Windsor, Ontario.</p>
         <p>
-          I build cross-platform apps for real businesses: field tools that work offline, and AI features that answer
+          I build cross-platform apps, mostly with Expo and TypeScript: field tools that work offline, and AI features that answer
           in the user’s own language from a source you can check.
         </p>
         <p>
@@ -16,15 +16,20 @@
       <div class="field history">
         <h2 class="label">History</h2>
         <ol>
-          <li><strong>October 2021</strong><span>Member of the Month, Enactus St. Clair</span></li>
+          <li><strong>October 2021</strong><span>Member of the Month, Enactus St. Clair</span>
+            <a :href="award" target="_blank" rel="noopener" class="certificate">
+              <img :src="award" width="960" height="746" alt="" />See the certificate<span class="sr">, opens in a new tab</span>
+            </a>
+          </li>
           <li><strong>June 2024</strong><span>Advanced Diploma in Mobile Applications Development, St. Clair College</span></li>
           <li><strong>Now</strong><span>Machine operator, NEXE Innovations</span></li>
         </ol>
       </div>
-      <figure class="field">
-        <img :src="award" width="960" height="746" alt="Certificate naming Huzeir Kurpejovic Enactus St. Clair’s October 2021 Member of the Month" />
-        <figcaption>Attachment: Enactus St. Clair certificate</figcaption>
-      </figure>
+      <div class="field wanted">
+        <h2 class="label">Work wanted</h2>
+        <p class="fill small">React Native mobile developer</p>
+        <a class="button" :href="resume" target="_blank" rel="noopener">Résumé (PDF)</a>
+      </div>
     </section>
 
     <section class="feature">
@@ -50,7 +55,7 @@
         </tbody>
       </table>
       <p class="also">
-        <strong>Also worked with</strong> Java (my favourite), Spring, C# and .NET, Angular, Swift, Kotlin and Ruby.
+        <strong>Also worked with</strong> Java, Spring, C# and .NET, Angular, Swift, Kotlin and Ruby.
       </p>
     </section>
 
@@ -65,6 +70,7 @@ import { ref } from 'vue'
 import CheckBox from '../components/CheckBox.vue'
 import award from '../assets/awards/enactus-2021.webp'
 import { projects, skills } from '../data/projects'
+import { resume } from '../data/pages'
 import { gsap, tickOnScroll, useMotion } from '../motion'
 
 const root = ref(null)

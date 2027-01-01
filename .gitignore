@@ -29,3 +29,6 @@ coverage
 
 *.tsbuildinfo
 dist-preview
+
+# The built GroupSplit demo keeps its fonts in a folder with this name
+!public/demos/groupsplit/assets/node_modules

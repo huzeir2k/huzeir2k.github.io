@@ -5,9 +5,9 @@ export const pages = [
     name: 'home',
     label: 'Home',
     copy: 'White',
-    title: 'Huzeir Kurpejovic, mobile developer',
+    title: 'Huzeir Kurpejovic, React Native developer',
     description:
-      'Huzeir Kurpejovic is a mobile developer in Windsor, Ontario, building offline-first field tools and multilingual AI features.',
+      'Huzeir Kurpejovic is a React Native mobile developer in Windsor, Ontario, building offline-first apps with Expo and TypeScript.',
   },
   {
     path: '/about',
@@ -15,7 +15,7 @@ export const pages = [
     label: 'About',
     copy: 'Canary',
     title: 'About Huzeir Kurpejovic',
-    description: 'Background, history and a checklist of skills matched to the projects that use them.',
+    description: 'Background, history, résumé and a checklist of skills matched to the projects that use them.',
   },
   {
     path: '/projects',
@@ -23,7 +23,7 @@ export const pages = [
     label: 'Projects',
     copy: 'Pink',
     title: 'Projects by Huzeir Kurpejovic',
-    description: 'Mobile, web and AI projects: what each one is for, how it works and what it is built with.',
+    description: 'React Native, Flutter and web projects: what each one is for, how it works and what it is built with.',
   },
   {
     path: '/contact',
@@ -34,3 +34,5 @@ export const pages = [
     description: 'Email, LinkedIn, phone and WhatsApp for Huzeir Kurpejovic.',
   },
 ]
+
+export const resume = `${import.meta.env?.BASE_URL ?? '/'}huzeir-kurpejovic-resume.pdf`
