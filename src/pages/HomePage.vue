@@ -1,249 +1,111 @@
 <template>
-  <main class="home-page">
-    <!-- HERO -->
-    <section class="hero" :style="heroStyle">
-      <div class="hero-overlay">
-        <div class="hero-inner">
-          <h1 class="hero-title">Huzeir Kurpejovic</h1>
-          <p class="hero-sub">Mobile & web developer — Java, Vue, Laravel, Flutter</p>
-          <router-link to="/projects" class="cta">See my work</router-link>
-        </div>
+  <main id="main" ref="root" tabindex="-1">
+    <section class="form cover">
+      <div class="field name">
+        <span class="label">Name</span>
+        <h1>Huzeir <span>Kurpejovic</span></h1>
       </div>
+      <div class="field statement">
+        <span class="label">What I build</span>
+        <p class="fill">Mobile apps for real businesses that keep working when the connection doesn’t.</p>
+      </div>
+      <div class="field">
+        <span class="label">Occupation</span>
+        <p class="fill small">Mobile developer</p>
+      </div>
+      <div class="field">
+        <span class="label">Location</span>
+        <p class="fill small">Windsor, Ontario</p>
+      </div>
+      <div class="field signed">
+        <span class="label">Signature</span>
+        <InkSignature />
+      </div>
+      <div class="field go">
+        <router-link to="/projects" class="button">See the projects</router-link>
+        <router-link to="/contact" class="button plain">Get in touch</router-link>
+      </div>
+      <p class="stamp received" aria-hidden="true">Received<small>{{ today }}</small></p>
     </section>
 
-    <!-- RECENT WORK -->
-    <section class="recent-work">
-      <h2>Recent work</h2>
-      <div class="commits">
-        <template v-if="loadingCommits">
-          <p>Loading latest commits...</p>
-        </template>
+    <section class="feature">
+      <header>
+        <h2>{{ ctpat.name }}</h2>
+        <p class="lead">{{ ctpat.line }} {{ ctpat.purpose }}</p>
+        <p>Try the part that matters. Submit this form with no signal, then bring the signal back.</p>
+      </header>
+      <OutboxDemo />
+      <p class="after"><router-link to="/projects#ctpat">Read the full record</router-link></p>
+    </section>
 
-        <template v-else-if="commits.length === 0">
-          <p>No recent commits found via GitHub events (or rate-limited).</p>
-        </template>
-
-        <ul v-else class="commit-list">
-          <li v-for="(c, idx) in commits" :key="idx" class="commit">
-            <div class="commit-info">
-              <a :href="c.commitUrl" target="_blank" rel="noopener noreferrer" class="repo-name">
-                {{ c.repoName }}
-              </a>
-              <p class="commit-msg">{{ c.message }}</p>
-              <div class="meta">
-                <span class="author">{{ c.author }}</span>
-                <span class="date">{{ c.date }}</span>
-                <a :href="c.commitUrl" target="_blank" rel="noopener noreferrer" class="commit-link">view</a>
-              </div>
-            </div>
-          </li>
+    <section class="feature phones">
+      <header>
+        <h2>{{ eastStar.name }}</h2>
+        <p class="lead">{{ eastStar.line }}</p>
+        <ul class="checks">
+          <li v-for="note in eastStar.notes" :key="note"><CheckBox />{{ note }}</li>
         </ul>
+        <p class="after"><router-link to="/projects#east-star">Read the full record</router-link></p>
+      </header>
+      <div class="phone-row">
+        <img v-for="img in eastStar.images" :key="img.src" v-bind="img" loading="lazy" />
       </div>
     </section>
 
-    <!-- CURRENTLY WORKING FOR -->
-    <section class="current-work">
-      <h2>Currently working for:</h2>
-      <p class="current-role">Board member - marketing and technology for Bosnian American Professionals Association</p>
+    <section class="feature">
+      <h2>Also on file</h2>
+      <ul class="index">
+        <li v-for="p in others" :key="p.id">
+          <router-link :to="`/projects#${p.id}`">
+            <strong>{{ p.name }}</strong><span>{{ p.line }}</span>
+          </router-link>
+        </li>
+      </ul>
     </section>
 
-    <!-- AWARDS -->
-    <!-- <section class="awards">
-      <h2>Awards</h2>
-      <div class="awards-grid">
-        <template v-if="awardImages.length === 0">
-          <p>Add images into <code>src/assets/awards/</code> named e.g. <code>award1.jpg</code>, <code>award2.png</code> to display here.</p>
-        </template>
-
-        <template v-else>
-          <div v-for="(img, i) in awardImages" :key="i" class="award-item">
-            <img :src="img" :alt="`award-${i+1}`" />
-          </div>
-        </template>
+    <section class="form two">
+      <div class="field">
+        <h2 class="label">Current position</h2>
+        <p class="fill small">Board member for marketing and technology, Bosnian American Professionals Association</p>
       </div>
-    </section> -->
+      <div class="field">
+        <h2 class="label">Reply to</h2>
+        <p class="fill small"><a href="mailto:huzeir2k@gmail.com">huzeir2k@gmail.com</a></p>
+      </div>
+    </section>
   </main>
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref } from 'vue'
+import CheckBox from '../components/CheckBox.vue'
+import InkSignature from '../components/InkSignature.vue'
+import OutboxDemo from '../components/OutboxDemo.vue'
+import { byId, projects } from '../data/projects'
+import { SplitText, gsap, stamp, tickOnScroll, useMotion } from '../motion'
 
-/*
-  HERO IMAGE: chosen from Pexels search results (see citation).
-  [Unverified] The direct CDN path used below follows the common Pexels image URL pattern (images.pexels.com/photos/ID/pexels-photo-ID.jpeg).
-  For production replace with the exact file URL you download or Pexels-provided image link.
-*/
-const heroImageId = 7988080 // the Pexels photo id I selected; replace if you prefer another.
-const heroStyle = {
-  backgroundImage: `url('https://images.pexels.com/photos/${heroImageId}/pexels-photo-${heroImageId}.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900')`,
-  backgroundSize: 'cover',
-  backgroundPosition: 'center center',
-}
+const root = ref(null)
+const ctpat = byId('ctpat')
+const eastStar = byId('east-star')
+const others = projects.filter((p) => p !== ctpat && p !== eastStar)
+const today = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'short', day: 'numeric' })
 
-/*
-  RECENT WORK: fetch GitHub public events for your user and extract PushEvent commits
-  - endpoint: https://api.github.com/users/{username}/events/public
-  - unauthenticated requests are rate-limited; consider server-side caching or a GitHub token for higher limits.
-  - This client-side fetch should work in most cases, but be prepared for CORS/rate limits in production.
-*/
-const commits = ref([])
-const loadingCommits = ref(true)
-const username = 'huzeir2k'
+useMotion(root, () => {
+  // The form fills itself in, gets signed, and is stamped as received.
+  const name = SplitText.create('.cover h1', { type: 'chars', mask: 'chars' })
+  const fills = SplitText.create('.cover .fill', { type: 'words' })
+  gsap
+    .timeline({ defaults: { ease: 'power3.out' } })
+    .from(name.chars, { yPercent: 105, duration: 0.5, stagger: 0.022, onComplete: () => name.revert() })
+    .from(fills.words, { autoAlpha: 0, duration: 0.05, stagger: 0.035, ease: 'none' }, 0.35)
+    .from('.cover .pen', { drawSVG: 0, duration: 0.1, stagger: 0.055, ease: 'none' }, 0.75)
+    .add(stamp('.received', '.cover'), '-=0.1')
 
-async function loadGitHubCommits() {
-  loadingCommits.value = true
-  try {
-    const res = await fetch(`https://api.github.com/users/${username}/events/public`)
-    if (!res.ok) {
-      // non-2xx (rate limit or other); stop and show message
-      console.warn('GitHub API returned non-OK:', res.status)
-      commits.value = []
-      loadingCommits.value = false
-      return
-    }
-    const events = await res.json()
-    // Find PushEvent entries and map their commits
-    const pushEvents = events.filter(e => e.type === 'PushEvent')
-    const extracted = []
-    for (const ev of pushEvents) {
-      const repoName = ev.repo?.name || 'unknown/repo'
-      const pusher = ev.actor?.login || ev.actor?.display_login || 'author'
-      const pushedAt = ev.created_at
-      // each push event can contain multiple commits; we'll take up to 3 per event
-      const evCommits = (ev.payload && ev.payload.commits) ? ev.payload.commits.slice(0, 3) : []
-      for (const cm of evCommits) {
-        extracted.push({
-          repoName,
-          message: cm.message,
-          author: cm.author?.name || cm.author?.email || pusher,
-          date: pushedAt,
-          commitUrl: `https://github.com/${repoName}/commit/${cm.sha}`,
-        })
-        if (extracted.length >= 6) break
-      }
-      if (extracted.length >= 6) break
-    }
-    commits.value = extracted
-  } catch (err) {
-    console.error('Error fetching GitHub events:', err)
-    commits.value = []
-  } finally {
-    loadingCommits.value = false
-  }
-}
-
-/*
-  AWARDS: load local files from src/assets/awards.
-  If you're using Vite, you can use import.meta.globEager. For Vue CLI (webpack), use require.context.
-  - Vite approach shown first; fallback code is commented below.
-*/
-const awardImages = ref([])
-
-function loadLocalAwardsVite() {
-  // Vite-only: import all files from /src/assets/awards
-  try {
-    const files = import.meta.globEager('../../assets/awards/*.{png,jpg,jpeg,svg}')
-    awardImages.value = Object.values(files).map(m => m.default || m)
-  } catch (e) {
-    // Not Vite or no files
-    awardImages.value = []
-  }
-}
-
-/* Webpack / Vue CLI fallback (uncomment when using Vue CLI)
-function loadLocalAwardsWebpack() {
-  try {
-    const req = require.context('../../assets/awards', false, /\.(png|jpe?g|svg)$/)
-    awardImages.value = req.keys().map(k => req(k))
-  } catch (e) {
-    awardImages.value = []
-  }
-}
-*/
-
-onMounted(() => {
-  loadGitHubCommits()
-  loadLocalAwardsVite()
-  // If you're on Vue CLI (webpack), call loadLocalAwardsWebpack() instead.
+  tickOnScroll('.phones .tick', '.phones .checks')
+  gsap.from('.phone-row img', {
+    y: (i) => 50 + i * 70,
+    ease: 'none',
+    scrollTrigger: { trigger: '.phones', start: 'top bottom', end: 'center center', scrub: 0.4 },
+  })
 })
 </script>
-
-<style scoped>
-.home-page {
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-  color: white;
-  background: #000;
-}
-
-/* HERO */
-.hero {
-  height: 75vh;
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-overlay {
-  width: 100%;
-  height: 100%;
-  background: rgba(0,0,0,0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.hero-inner {
-  text-align: center;
-  padding: 2rem;
-  max-width: 1000px;
-}
-.hero-title {
-  font-size: 3rem;
-  margin: 0 0 0.5rem;
-  color: #fff;
-  letter-spacing: 1px;
-}
-.hero-sub {
-  margin: 0 0 1.25rem;
-  color: #ddd;
-}
-.cta {
-  display: inline-block;
-  padding: 0.65rem 1.05rem;
-  border: 2px solid #ff0000;
-  color: #ff0000;
-  text-decoration: none;
-  font-weight: 600;
-  background: transparent;
-}
-.cta:hover { color: #fff; background: #ff0000; }
-
-/* RECENT WORK */
-.recent-work {
-  padding: 3rem 1.5rem;
-  border-top: 3px solid #ff0000;
-  background: #060606;
-}
-.recent-work h2 { color: #ff0000; margin-bottom: 1rem; }
-.commit-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
-.commit { background: #0b0b0b; padding: 1rem; border-radius: 6px; border: 1px solid rgba(255,0,0,0.06); }
-.repo-name { color: #fff; font-weight: 700; text-decoration: none; }
-.commit-msg { color: #ddd; margin: .5rem 0; }
-.meta { font-size: 0.85rem; color: #aaa; display:flex; gap: .75rem; align-items:center; }
-
-/* CURRENT WORK */
-.current-work {
-  padding: 2.5rem 1.5rem;
-  background: #070707;
-  border-top: 1px solid rgba(255,0,0,0.06);
-}
-.current-role { color: #fff; font-weight: 600; background: rgba(255,255,255,0.03); padding: .75rem; border-radius: 6px; display:inline-block; }
-
-/* AWARDS */
-.awards {
-  padding: 2.5rem 1.5rem 4rem;
-  background: #000;
-  border-top: 1px solid rgba(255,0,0,0.06);
-}
-.awards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin-top: 1rem; }
-.award-item img { width: 100%; height: 160px; object-fit: contain; background: #111; padding: 8px; border-radius: 6px; }
-</style>
